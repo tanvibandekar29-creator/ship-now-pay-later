@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship Now, Pay Later</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#17130f);--panel:light-dark(#fff,#221d17);--ink:light-dark(#1d1a14,#f4efe6);--mute:light-dark(#5d574e,#b7ad9f);--line:light-dark(#e7e1d6,#3a3229);--grid:light-dark(#efeae1,#2f2821);--axis:light-dark(#c2bcb2,#4d453b);--haldi:light-dark(#f5b82e,#d4a131);--chili:light-dark(#c8321f,#f06a54);--you:light-dark(#257de0,#338ced);--alt:light-dark(#f47230,#e76624);--calm:light-dark(#00b894,#00a888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 26px;min-height:48px;font-weight:700;font-size:18px}
+.ghost{background:transparent;border:2px solid currentColor;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--haldi);color:#1d1a14}
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,5.4vw,52px);margin-bottom:14px}
+.kick{font-weight:700;margin-bottom:8px}
+.lede{font-size:clamp(18px,1.9vw,20px);max-width:34em}
+.hero .go{background:#1d1a14;color:#fff}
+.hero .ghost{color:#1d1a14}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0}
+.facts{display:flex;gap:28px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.facts b{display:block;font:800 32px/1 "Baloo 2",sans-serif}
+.hero .small{color:#4a443a;margin-top:18px}
+.art{margin:0}
+.art svg{width:100%;height:auto;max-height:540px;display:block}
+.art figcaption{display:none;font-size:15px}
+@media(max-width:600px){.art .lbl{display:none}.art figcaption{display:block}}
+</style>
+<section class="band hero" id="intro">
+  <div class="wrap">
+    <div>
+      <p class="kick">A technical debt game for future managers</p>
+      <h1>Ship now, pay later</h1>
+      <p class="lede">You are the new engineering manager at DabbaDash, a Bengaluru startup that delivers home-cooked tiffins to office-goers. The founders built the app in a 48-hour hackathon. You have 12 sprints to grow it before the Series A pitch.</p>
+      <p>Each sprint you decide how the team spends its time and how many corners to cut. Shortcuts ship features faster today. The mess they leave behind quietly slows every sprint that follows.</p>
+      <div class="cta"><button class="go" id="start">Start sprint 1</button><button class="ghost" id="resume" hidden>Resume</button><a class="ghost" href="#teach">For instructors</a></div>
+      <ul class="facts"><li><b>12</b>sprints</li><li><b>20–30</b>minutes</li><li><b>3</b>choices a sprint</li></ul>
+      <p class="small">DabbaDash, its people and its rival are fictional. The numbers are illustrative.</p>
+    </div>
+    <figure class="art" id="heroArt">
+      <figcaption>Every shortcut adds a noodle of spaghetti code to the tiffin. Bugs are outages.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+#game>.wrap{display:grid;gap:18px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat span{font-size:14px;color:var(--mute)}
+.stat b{display:block;font:800 26px/1.2 "Baloo 2",sans-serif}
+.meter{height:8px;border-radius:4px;background:var(--grid);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:4px;transition:width .4s}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,24px)}
+.card h3{font-size:22px;margin-bottom:6px}
+.msg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px}
+.ava{width:48px;height:48px;border-radius:50%;background:var(--haldi);color:#1d1a14;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.msg h2{font-size:clamp(28px,3vw,36px);margin:2px 0 10px}
+.ask{font-weight:700}
+fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
+legend{font-weight:700;margin-bottom:6px;padding:0}
+.split{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}
+.split b{color:var(--ink);font-size:17px}
+input[type=range]{width:100%;height:44px;accent-color:var(--you);margin:0}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
+.modes label{display:block;position:relative;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px}
+.modes input{position:absolute;opacity:0;pointer-events:none}
+.modes label.on{border-color:var(--ink);background:var(--grid)}
+.modes label:has(input:focus-visible){outline:3px solid var(--you);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.modes b{display:block;line-height:1.25}
+.modes small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:3px}
+.ot{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}
+.ot input{width:22px;height:22px;margin-top:3px;accent-color:var(--chili);flex:none}
+.ot small{display:block;color:var(--mute);font-size:14px}
+.fc{margin:18px 0;padding:12px 14px;border-radius:12px;background:var(--grid);font-size:16px}
+.report h2{font-size:clamp(26px,3vw,34px);margin:2px 0 12px}
+.report ul{padding-left:20px;margin:0 0 14px}
+.report li{margin-bottom:6px}
+.ceo{font-weight:700}
+.tiffin-box svg{width:100%;max-width:300px;height:auto;display:block;margin:4px auto 0}
+.debt{font-size:18px;margin:8px 0 4px}
+.debt b{font:800 40px/1 "Baloo 2",sans-serif;color:var(--chili);margin-right:6px}
+.tbar{display:flex;height:40px;border-radius:10px;overflow:hidden;gap:2px;margin:10px 0}
+.tbar div{display:grid;place-items:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;transition:flex-grow .3s}
+.tkey{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px;font-size:15px}
+.tkey li{display:flex;gap:8px;align-items:center}
+.tkey i{width:12px;height:12px;border-radius:3px;flex:none}
+.tkey b{margin-left:auto}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+figure.card{margin:0}
+.ch figcaption span{font-size:14px;color:var(--mute)}
+.plot{position:relative;margin-top:8px}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot text{font:13px Mukta,system-ui,sans-serif;fill:var(--mute)}
+.plot text.el{fill:var(--ink);font-weight:700}
+.tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.14);display:grid;gap:2px;min-width:150px;z-index:2}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.log summary{font-weight:700;cursor:pointer;min-height:28px}
+.log ol{margin:10px 0 0;padding-left:22px}
+.log li{margin-bottom:4px}
+</style>
+<section class="band" id="game" hidden>
+  <div class="wrap">
+    <div class="status" aria-label="Company status">
+      <div class="stat"><span>Sprint</span><b id="sSprint">1 of 12</b></div>
+      <div class="stat"><span>Users</span><b id="sUsers">50k</b></div>
+      <div class="stat"><span>Outages so far</span><b id="sInc">0</b></div>
+      <div class="stat"><span>Developers</span><b id="sDevs">8</b></div>
+      <div class="stat"><span>CEO confidence</span><b id="sTrust">Calm</b><div class="meter"><i id="mTrust"></i></div></div>
+      <div class="stat"><span>Team morale</span><b id="sMorale">Good</b><div class="meter"><i id="mMorale"></i></div></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <form class="card" id="plan">
+          <div class="msg">
+            <div class="ava" aria-hidden="true">M</div>
+            <div>
+              <p class="small" id="eKick">Sprint 1 of 12 · from Meera, CEO</p>
+              <h2 id="eTitle" tabindex="-1">Welcome to DabbaDash</h2>
+              <p id="eText"></p>
+              <p class="ask" id="eAsk"></p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>How will the team spend its time?</legend>
+            <div class="split"><span>New features <b id="featL">80%</b></span><span>Clean-up <b id="cleanL">20%</b></span></div>
+            <input type="range" id="feat" min="0" max="100" step="10" value="80" aria-label="Share of time on new features">
+          </fieldset>
+          <fieldset>
+            <legend>How carefully will you build?</legend>
+            <div class="modes" id="modes">
+              <label><input type="radio" name="mode" value="0" checked><b>By the book</b><small>Tests and code review. Normal speed, little new debt.</small></label>
+              <label><input type="radio" name="mode" value="1"><b>Cut some corners</b><small>Skip some tests. 30% more features, about 4× the new debt.</small></label>
+              <label><input type="radio" name="mode" value="2"><b>Hack it in</b><small>Copy, paste, no tests. 60% more features, about 8× the new debt.</small></label>
+            </div>
+          </fieldset>
+          <label class="ot"><input type="checkbox" id="ot"><span><b>Ask the team for overtime</b><small>20% more time this sprint. Morale drops, and tired code carries 25% more debt.</small></span></label>
+          <p class="fc" id="fc" aria-live="polite"></p>
+          <button class="go" type="submit" id="run">Run sprint 1</button>
+        </form>
+
+        <div class="card report" id="report" hidden>
+          <p class="small" id="rKick"></p>
+          <h2 id="rTitle" tabindex="-1"></h2>
+          <ul id="rList"></ul>
+          <p class="ceo" id="rCeo"></p>
+          <button class="go" id="next">Plan sprint 2</button>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:18px">
+        <div class="card tiffin-box">
+          <h3>Your codebase</h3>
+          <div id="tiffin"></div>
+          <p class="debt"><b id="debtN">30</b>points of tech debt</p>
+          <p>Messy code eats <b id="intP">25%</b> of the team's time every sprint.</p>
+          <p class="small">Each noodle is a tangle of spaghetti code. Each bug is an outage from the last sprint.</p>
+        </div>
+        <div class="card">
+          <h3>Where the team's time goes</h3>
+          <p class="small" id="tSub">Sprint 1 plan</p>
+          <div class="tbar" id="tbar"></div>
+          <ul class="tkey" id="tkey"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <figure class="card ch"><figcaption><h3>Features shipped</h3><span>Bars show feature points shipped each sprint; dark ticks show Meera's target.</span></figcaption><div class="plot" id="cF"><svg></svg><div class="tip" hidden></div></div></figure>
+      <figure class="card ch"><figcaption><h3>Tech debt</h3><span>Debt at the end of each sprint.</span></figcaption><div class="plot" id="cD"><svg></svg><div class="tip" hidden></div></div></figure>
+    </div>
+
+    <details class="card log"><summary>Sprint log</summary><ol id="log"></ol></details>
+  </div>
+</section>
+
+<style>
+#debrief>.wrap{display:grid;gap:22px}
+.dhead h2{font-size:clamp(34px,4.6vw,52px);margin:4px 0 12px}
+.arch{font-size:clamp(18px,2vw,21px);max-width:44em}
+.arch b{font-family:"Baloo 2",sans-serif;font-size:1.15em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.fig b{display:block;font:800 34px/1.1 "Baloo 2",sans-serif}
+.fig span{font-size:14px;color:var(--mute)}
+.fig.hot b{color:var(--chili)}
+.vrows{display:grid;gap:10px;margin-top:8px}
+.vrow{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.vbar{height:22px;border-radius:0 6px 6px 0;background:var(--grid);overflow:hidden}
+.vbar i{display:block;height:100%;border-radius:0 6px 6px 0}
+.vrow b{font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:16px;height:3px;border-radius:2px}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.concepts h3{font-size:21px;margin-bottom:6px}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:14px;line-height:1.35;margin-top:8px}
+.quad div{background:var(--grid);border-radius:8px;padding:6px 8px}
+.quad .h{background:none;font-weight:700;padding:2px 4px}
+.quad .bad{background:light-dark(#fbe1dc,#4a1f18)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#copyT{width:100%;max-width:720px;font:15px/1.4 Mukta,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);resize:none}
+</style>
+<section class="band" id="debrief" hidden>
+  <div class="wrap">
+    <div class="dhead">
+      <p class="small" id="dKick">Series A pitch</p>
+      <h2 id="dTitle" tabindex="-1"></h2>
+      <p class="arch" id="dArch"></p>
+    </div>
+    <div class="figs" id="dFigs"></div>
+    <div class="charts">
+      <figure class="card ch"><figcaption><h3>Total features shipped</h3><span>Running total: you against two habits played through the same story.</span><div class="legend" id="lg1"></div></figcaption><div class="plot" id="dF"><svg></svg><div class="tip" hidden></div></div></figure>
+      <figure class="card ch"><figcaption><h3>Tech debt</h3><span>Debt at the end of each sprint.</span><div class="legend" id="lg2"></div></figcaption><div class="plot" id="dD"><svg></svg><div class="tip" hidden></div></div></figure>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>How investors priced DabbaDash</h3><div class="vrows" id="dVal"></div></div>
+      <div class="card"><h3>Valuation by habit</h3><p class="small">Same story, same hidden luck, different choices.</p><div class="vrows" id="dCmp"></div></div>
+    </div>
+    <div class="concepts">
+      <div class="card"><h3>Principal and interest</h3><p>A shortcut is a loan. The work you skipped is the principal. The slowdown you suffer every sprint until you fix it is the interest. Ward Cunningham coined the metaphor in 1992.</p></div>
+      <div class="card"><h3>It compounds</h3><p>Messy code makes the next shortcut messier, and outages pull people off planned work. The gains arrive at once; the costs arrive later and keep growing.</p></div>
+      <div class="card"><h3>Reckless or prudent?</h3><p>After Martin Fowler's technical debt quadrant.</p>
+        <div class="quad"><span class="h"></span><span class="h">Reckless</span><span class="h">Prudent</span>
+          <span class="h">On purpose</span><div class="bad">"No time for design, just ship"</div><div>"Ship now, and plan the fix"</div>
+          <span class="h">By accident</span><div class="bad">"We didn't know better"</div><div>"Now we know how it should have been built"</div></div></div>
+      <div class="card"><h3>Zero is not the goal</h3><p>Some debt is worth carrying. Clean-up stops paying once the remaining mess is rare and costly to find. Manage debt like a loan: borrow on purpose, track it, repay it.</p></div>
+    </div>
+    <div class="card">
+      <h3>Share your result</h3>
+      <p class="small">Copy this into your class form or chat for the debrief.</p>
+      <textarea id="copyT" rows="3" readonly></textarea>
+      <div class="acts" style="margin-top:12px"><button class="go" id="copy">Copy my result</button><button class="ghost" id="again">Play again</button><span class="small" id="copied" aria-live="polite"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.teach{background:var(--panel);border-top:1px solid var(--line)}
+.teach>.wrap{display:grid;gap:26px}
+.teach h2{font-size:clamp(34px,4vw,46px);margin-bottom:10px}
+.teach h3{font-size:23px;margin-bottom:8px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px}
+.teach ol,.teach ul{padding-left:20px;margin:0}
+.teach li{margin-bottom:7px}
+.runbar{display:flex;gap:3px;border-radius:12px;overflow:hidden}
+.runbar div{padding:10px 12px;color:#1d1a14;font-size:15px;line-height:1.3}
+.runbar b{display:block;font:800 19px/1.15 "Baloo 2",sans-serif}
+details.model{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.model summary{font-weight:700;cursor:pointer;min-height:32px}
+details.model ul{margin-top:10px}
+</style>
+<section class="band teach" id="teach">
+  <div class="wrap">
+    <div>
+      <h2>For instructors</h2>
+      <p style="max-width:46em">Built for a single 30-minute slot in Information Systems, IT management or operations classes. Students open the link on a laptop or phone: no login, no install. Everyone faces the same story and the same hidden luck, so results can be compared fairly.</p>
+    </div>
+    <div class="runbar" aria-label="Class plan: 5 minutes framing, 15 minutes play, 10 minutes debrief">
+      <div style="flex:5;background:#f5b82e"><b>0–5 min</b>Frame the dilemma</div>
+      <div style="flex:15;background:#9dc8f7"><b>5–20 min</b>Play 12 sprints, solo or in pairs</div>
+      <div style="flex:10;background:#7fdcc4"><b>20–30 min</b>Debrief</div>
+    </div>
+    <div class="tgrid">
+      <div><h3>Learning objectives</h3><ol>
+        <li>Explain technical debt as a loan: the shortcut is the principal, the ongoing slowdown is the interest.</li>
+        <li>Recognise how debt compounds into slower delivery and more outages, and why its costs arrive later than its gains.</li>
+        <li>Judge when taking on debt on purpose is reasonable, and plan how to repay it.</li>
+        <li>Make the hidden cost of debt visible to people who never read code.</li></ol></div>
+      <div><h3>How to run it</h3><ol>
+        <li>Frame: ask when a shortcut once saved you time and later cost you more. Don't name technical debt yet.</li>
+        <li>Play: 12 sprints. Pairs should agree each decision out loud.</li>
+        <li>Collect: students press "Copy my result" and paste it into a shared form or chat.</li>
+        <li>Debrief: group results by habit, show the features chart, introduce the loan metaphor and the quadrant, then discuss.</li></ol></div>
+      <div><h3>Debrief questions</h3><ol>
+        <li>When did a shortcut feel worth it? Was it still worth it by sprint 12?</li>
+        <li>Meera only saw features shipped. What would you show her to make the debt visible?</li>
+        <li>The hackathon code was debt you inherited. How is it different from debt you chose?</li>
+        <li>Was zero debt the right target? What did extra clean-up cost you?</li>
+        <li>Where else do managers borrow from the future: maintenance, training, overtime?</li></ol></div>
+    </div>
+    <details class="model"><summary>How the model works</summary><ul>
+      <li>Team time each sprint = developers × 5 points, scaled by morale (between 60% and 100%). Overtime adds 20%.</li>
+      <li>Interest: (debt + 10) ÷ (debt + 130) of that time is lost working around messy code. The 10 is mess no real team escapes.</li>
+      <li>Features shipped = remaining time × feature share × speed (1.0 by the book, 1.3 cutting corners, 1.6 hacking).</li>
+      <li>New debt = features × 0.10, 0.40 or 0.85 × (1 + debt ÷ 200), 25% more with overtime, plus 2 points of code rot.</li>
+      <li>Clean-up removes up to one debt point per point spent; returns fall as debt nears zero.</li>
+      <li>Outage chance grows with debt to the power 2.2 and doubles in the Diwali rush. Each outage costs 5 points of firefighting, 2.5% of users, CEO confidence and morale.</li>
+      <li>Valuation = users × ₹4,000 × reliability (3% off per outage, up to 30%) × code review (0.5% off per debt point above 30, up to 40%).</li>
+      <li>Hidden random draws are fixed per sprint, so the same choices always give the same result.</li></ul></details>
+    <p class="small">Limitations: the numbers are illustrative, not calibrated to real companies. Real debt is not a single number, and its interest depends on where in the code it sits. The story is fixed, so a second play-through is easier than the first. Use it to open the topic, then go deeper with a case or reading.</p>
+    <p class="small">Made by Tanvi Bandekar (IIT Kharagpur) for PromptEd 2026.</p>
+  </div>
+</section>
+
+<script>
+// Ship Now, Pay Later - simulation core (pure functions, no DOM)
+// Shared by the game page and the Node tuning harness.
+const SIM = (() => {
+  const CFG = {
+    sprints: 12,
+    devs0: 8, ptsPerDev: 5,
+    debt0: 30, users0: 50, trust0: 60, morale0: 70,
+    K: 120, floor: 10,             // interest = (D + floor) / (D + floor + K)
+    rot: 2,                        // natural code rot per sprint
+    repay: 1.0,                    // debt removed per clean-up point
+    modes: [
+      { id: 'book',  name: 'By the book',    speed: 1.0, debt: 0.10, morale: 1 },
+      { id: 'cut',   name: 'Cut some corners', speed: 1.3, debt: 0.40, morale: -1 },
+      { id: 'hack',  name: 'Hack it in',     speed: 1.6, debt: 0.85, morale: -4 },
+    ],
+    overtime: { cap: 0.2, morale: -12, debt: 1.25 },
+    inc: { a: 1.3, p: 2.2, cost: 5, users: 0.025, trust: -2.5, morale: -3 },
+    userPerPt: 1.0,                // thousand users per feature point
+    organic: 0.015,
+    // seeded draws: same for every player so class results are comparable
+    u: [0.62, 0.17, 0.80, 0.41, 0.55, 0.29, 0.71, 0.08, 0.84, 0.36, 0.48, 0.66],
+  };
+
+  // Scripted story: target = feature points the CEO expects this sprint
+  const EVENTS = [
+    { t: 20 },                                         // 1 welcome
+    { t: 20 },                                         // 2
+    { t: 22, demo: true },                             // 3 demo announced (sprints 3+4 need DEMO_NEED)
+    { t: 22, demoEnd: true },                          // 4 demo day -> bridge round (+2 devs) if hit
+    { t: 20, poach: true },                            // 5 poaching
+    { t: 18 },                                         // 6 calm before Diwali
+    { t: 24, traffic: 2.0, value: 1.5 },               // 7 Diwali rush
+    { t: 20, hire: true },                             // 8 new hire
+    { t: 22, rival: 26 },                              // 9 competitor launch
+    { t: 22, ddWarn: true },                           // 10 due diligence warning
+    { t: 24 },                                         // 11
+    { t: 24, final: true },                            // 12 Series A pitch
+  ];
+  const DEMO_NEED = 60;
+
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const r1 = x => Math.round(x * 10) / 10;
+
+  function newGame() {
+    return {
+      s: 0, devs: CFG.devs0, debt: CFG.debt0, users: CFG.users0,
+      trust: CFG.trust0, morale: CFG.morale0, fired: false, done: false,
+      hist: [], demoFP: 0, incidents: 0, interestPaid: 0, lostDevs: 0,
+    };
+  }
+
+  // decision: { feat: 0..1, mode: 0|1|2, ot: bool }
+  function step(st, d, uo) {
+    const ev = EVENTS[st.s];
+    const m = CFG.modes[d.mode];
+    const notes = [];
+    const D = st.debt;
+    const mf = 0.6 + 0.4 * st.morale / 100;
+    let cap = st.devs * CFG.ptsPerDev * (d.ot ? 1 + CFG.overtime.cap : 1) * mf;
+    if (ev.hire) { st.devs += 1; cap += CFG.ptsPerDev * mf * 0.5; }
+    const interestFrac = (D + CFG.floor) / (D + CFG.floor + CFG.K);
+    const interest = cap * interestFrac;
+    const traffic = ev.traffic || 1;
+    const lambda = traffic * CFG.inc.a * Math.pow(D / 100, CFG.inc.p);
+    const inc = Math.floor(lambda + (uo === undefined ? CFG.u[st.s] : uo));
+    const fire = Math.min(0.5 * (cap - interest), inc * CFG.inc.cost * (traffic > 1 ? 1.4 : 1));
+    let onboard = 0;
+    if (ev.hire) onboard = Math.min(cap - interest - fire, 4 + D / 12);
+    const avail = Math.max(0, cap - interest - fire - onboard);
+    const FP = avail * d.feat * m.speed;
+    const RP = avail * (1 - d.feat);
+    const newDebt = FP * m.debt * (1 + D / 200) * (d.ot ? CFG.overtime.debt : 1) + CFG.rot;
+    // clean-up has diminishing returns: the last bits of debt are the hardest to find
+    const eff = Math.min(1, 0.3 + (D + newDebt) / 40);
+    const repaid = Math.min(D + newDebt, RP * CFG.repay * eff);
+    const wasted = RP - repaid;                             // effort that removed no debt
+    st.debt = Math.max(0, D + newDebt - repaid);
+
+    // users
+    let gain = FP * CFG.userPerPt * (ev.value || 1) + st.users * CFG.organic;
+    let users = st.users + gain;
+    const lostToInc = users * (1 - Math.pow(1 - CFG.inc.users * (traffic > 1 ? 1.6 : 1), inc));
+    users -= lostToInc;
+
+    // trust
+    let trust = st.trust;
+    if (FP >= ev.t) trust += 5; else trust -= 8 * (ev.t - FP) / ev.t;
+    trust += inc * CFG.inc.trust;
+    if (ev.demo) st.demoFP = FP;
+    let demoHit = null;
+    if (ev.demoEnd) {
+      st.demoFP += FP;
+      demoHit = st.demoFP >= DEMO_NEED;
+      trust += demoHit ? 15 : -8;
+      if (demoHit) { st.devs += 2; st.bridge = true; }
+    }
+    let rivalHit = null;
+    if (ev.rival) {
+      rivalHit = FP >= ev.rival;
+      if (!rivalHit) users *= 0.94;
+    }
+
+    // morale
+    let morale = st.morale + m.morale + (d.ot ? CFG.overtime.morale : 2) + inc * CFG.inc.morale;
+    if (1 - d.feat >= 0.3 && d.mode === 0) morale += 2;
+    if (ev.demoEnd && demoHit) morale += 5;
+    morale = clamp(morale, 0, 100);
+    let quit = 0;
+    if (ev.poach && morale < 60) quit++;
+    if (morale < 40) quit++;
+    quit = Math.min(quit, 1);
+    if (quit) { st.devs -= 1; st.lostDevs++; morale = clamp(morale + 6, 0, 100); }
+
+    st.users = users; st.trust = clamp(trust, 0, 100); st.morale = morale;
+    st.incidents += inc; st.interestPaid += interest;
+    const rec = {
+      s: st.s + 1, d: { ...d }, cap: r1(cap), interest: r1(interest), interestFrac,
+      fire: r1(fire), onboard: r1(onboard), FP: r1(FP), RP: r1(RP), newDebt: r1(newDebt),
+      repaid: r1(repaid), wasted: r1(wasted), debtStart: r1(D), debt: r1(st.debt),
+      inc, lambda, users: r1(st.users), gain: r1(gain), lostToInc: r1(lostToInc),
+      trust: r1(st.trust), morale: r1(st.morale), quit, demoHit, rivalHit, target: ev.t,
+    };
+    st.hist.push(rec);
+    st.s += 1;
+    if (st.trust <= 0 && !st.fired && st.s < CFG.sprints) { st.fired = st.s; if (!st.noFire) st.done = true; }
+    if (st.s >= CFG.sprints) st.done = true;
+    return rec;
+  }
+
+  // Forecast for the planning screen: same maths, no surprise outages
+  function preview(st, d) {
+    const c = JSON.parse(JSON.stringify(st));
+    c.hist = [];
+    return step(c, d, 0);
+  }
+
+  function valuation(st) {
+    const rel = 1 - Math.min(0.3, 0.03 * st.incidents);
+    const dd = 1 - Math.min(0.4, Math.max(0, st.debt - 30) / 200);
+    const v = st.users * 0.4 * rel * dd;
+    return { v: st.fired && !st.noFire ? 0 : Math.round(v), rel, dd };
+  }
+
+  function run(policy, noFire) {
+    const st = newGame();
+    st.noFire = !!noFire;
+    while (!st.done) step(st, policy(st.s, st));
+    return st;
+  }
+
+  return { CFG, EVENTS, DEMO_NEED, newGame, step, preview, valuation, run };
+})();
+if (typeof module !== 'undefined') module.exports = SIM;
+
+</script>
+<script>
+{
+const S = SIM, C = S.CFG, EV = S.EVENTS;
+const $ = id => document.getElementById(id);
+const fmt = x => Math.round(x).toLocaleString('en-IN');
+const pl = (n, w) => `${fmt(n)} ${w}${Math.round(n) === 1 ? '' : 's'}`;
+const INK = '#1d1a14';
+
+const STORY = [
+  { h: 'Welcome to DabbaDash', p: 'The app works, mostly, but every change seems to break something else. Meera, the CEO, wants growth: the Series A pitch is 12 sprints away.', a: 'Ship at least 20 feature points this sprint.' },
+  { h: 'Subscribe & Save', p: 'Office-goers want weekly tiffin plans. Meera wants Subscribe & Save live as soon as possible.', a: 'Ship at least 20 feature points.' },
+  { h: 'A VC wants a demo', p: 'A well-known VC fund wants to see Group Orders at the end of next sprint. Ship 60 feature points across this sprint and the next, and they will fund a bridge round: two more developers.', a: 'Ship at least 22 this sprint, and 60 across sprints 3 and 4.' },
+  { h: 'Demo day', p: 'The demo is at the end of this sprint. So far you have shipped {demo} of the 60 feature points it needs.', a: 'Ship at least 22, and reach 60 for the demo.' },
+  { h: 'Poaching season', p: 'Big tech firms are hiring hard in Bengaluru. If team morale ends this sprint below 60%, one of your developers will take an offer.', a: 'Ship at least 20 feature points.' },
+  { h: 'Calm before Diwali', p: 'Next sprint is the Diwali rush. Traffic will double and every outage will hurt more. Meera is happy with a lighter sprint.', a: 'Ship at least 18 feature points.' },
+  { h: 'Diwali rush', p: 'Orders have doubled. Features you ship now win half as many new users again, but outages are far more likely and cost more.', a: 'Ship at least 24 feature points.' },
+  { h: 'A new developer joins', p: 'Arjun starts this sprint. Getting him productive costs the team 4 points of time, plus more for every bit of mess he has to learn around.', a: 'Ship at least 20 feature points.' },
+  { h: 'A rival launches', p: 'Rival app ThaliGo just launched meal plans. Ship at least 26 feature points this sprint to keep up, or 6% of your users will switch.', a: 'Meera expects 22, and 26 keeps your users.' },
+  { h: 'Due diligence is coming', p: "The VC's technical advisor will review the code before the pitch. Every point of debt above 30 will cut the valuation.", a: 'Ship at least 22 feature points.' },
+  { h: 'Final stretch', p: 'Two sprints to the pitch. Growth matters, and so does what the advisor finds in the code.', a: 'Ship at least 24 feature points.' },
+  { h: 'Series A pitch', p: 'Last sprint before the pitch. Investors will value DabbaDash on users, reliability and the state of the code.', a: 'Ship at least 24 feature points.' },
+];
+const INC = [
+  'orders failed for 20 minutes at the lunch peak.',
+  'a payment bug charged 300 customers twice.',
+  'live tracking froze and riders could not find addresses.',
+  'a coupon gave 500% off instead of 50%.',
+  'the app crashed on older Android phones after an update.',
+  'menu prices showed ₹0 for an hour.',
+  'one push notification went out 14 times to every user.',
+  'the database slowed down and the app took 30 seconds to open.',
+];
+
+/* ---------- tiffin drawing ---------- */
+const NOODLES = (() => {
+  let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const seams = [104, 190, 276], out = [];
+  for (let i = 0; i < 16; i++) {
+    const dir = i % 2 ? 1 : -1, y0 = seams[(i >> 1) % 3] + r() * 4, x0 = 160 + dir * (20 + r() * 56);
+    let x = x0, y = y0, d = `M${x0.toFixed(1)} ${y0.toFixed(1)}`;
+    for (let k = 0; k < 3; k++) {
+      const nx = Math.max(14, Math.min(306, x + dir * (12 + r() * 22))), ny = y + 8 + r() * 24;
+      d += ` C${(x + dir * r() * 24).toFixed(1)} ${(y - 14 + r() * 8).toFixed(1)} ${(nx - dir * r() * 16).toFixed(1)} ${(ny + 12 + r() * 10).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`;
+      x = nx; y = ny;
+    }
+    out.push(d);
+  }
+  return out;
+})();
+const BUGS = [[214, 160, -20], [204, 252, 25], [150, 342, 10], [122, 168, 40]];
+function bug([x, y, r]) {
+  return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-7 -4L-14 -9M-8 1L-15 1M-7 6L-13 11M7 -4L14 -9M8 1L15 1M7 6L13 11M-2 -15L-5 -21M2 -15L5 -21" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><ellipse rx="9" ry="11" fill="#c8321f"/><path d="M0 -9V11" stroke="${INK}" stroke-width="1.5"/><circle cy="-12" r="5" fill="${INK}"/><circle cx="-4" cy="-1" r="2" fill="${INK}"/><circle cx="4" cy="4" r="2" fill="${INK}"/></g>`;
+}
+function tiffinSVG(n, bugs, id, hero) {
+  const tiers = [['Screens', 106, 96], ['Business logic', 192, 128], ['Database', 278, 84]];
+  const vb = hero ? '-150 0 620 392' : '0 0 320 392';
+  let s = `<svg viewBox="${vb}" role="img" aria-label="A three-tier steel tiffin carrier standing for the codebase, with ${n} noodles of spaghetti code and ${bugs} bugs"><defs><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#a6aeb7"/></linearGradient><clipPath id="${id}c">${tiers.map(t => `<rect x="74" y="${t[1]}" width="172" height="80" rx="12"/>`).join('')}</clipPath></defs>`;
+  s += `<ellipse cx="160" cy="376" rx="122" ry="11" fill="rgba(0,0,0,.18)"/>`;
+  s += `<path d="M98 100V46Q98 24 120 24H200Q222 24 222 46V100" stroke="#6c747d" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M95 98V46Q95 21 120 21H170" stroke="#e8ebee" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  s += `<rect x="62" y="92" width="11" height="270" rx="5" fill="#737b84"/><rect x="247" y="92" width="11" height="270" rx="5" fill="#737b84"/><rect x="64" y="96" width="3" height="262" rx="1.5" fill="#d9dde1"/>`;
+  s += `<rect x="70" y="90" width="180" height="16" rx="8" fill="url(#${id}s)" stroke="#737b84" stroke-width="2"/><rect x="146" y="80" width="28" height="12" rx="5" fill="#8a929b"/>`;
+  tiers.forEach(([name, y, w]) => {
+    s += `<rect x="74" y="${y}" width="172" height="80" rx="12" fill="url(#${id}s)" stroke="#737b84" stroke-width="2"/>`;
+    s += `<rect x="82" y="${y + 8}" width="6" height="62" rx="3" fill="rgba(255,255,255,.8)"/>`;
+    s += `<rect x="100" y="${y + 44}" width="${w}" height="6" rx="3" fill="rgba(58,64,71,.3)"/><rect x="112" y="${y + 56}" width="${w - 34}" height="6" rx="3" fill="rgba(58,64,71,.3)"/>`;
+    s += `<rect x="70" y="${y + 74}" width="180" height="9" rx="4.5" fill="#8d959e"/>`;
+  });
+  s += `<rect x="206" y="96" width="44" height="270" fill="rgba(0,0,0,.09)" clip-path="url(#${id}c)"/>`;
+  const N = NOODLES.slice(0, Math.max(0, Math.min(NOODLES.length, n)));
+  s += `<g fill="none" stroke-linecap="round">${N.map(d => `<path d="${d}" stroke="#a8761b" stroke-width="7.5"/><path d="${d}" stroke="#f7d877" stroke-width="4.5"/>`).join('')}</g>`;
+  s += tiers.map(([name, y]) => `<text x="100" y="${y + 30}" font-family="Baloo 2, Mukta, sans-serif" font-weight="700" font-size="16" fill="#3a4047" stroke="#eef1f4" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${name}</text>`).join('');
+  s += BUGS.slice(0, Math.max(0, Math.min(4, bugs))).map(bug).join('');
+  if (hero) {
+    s += `<g class="lbl" font-family="Mukta, sans-serif" font-size="17" font-weight="700" fill="${INK}" stroke="${INK}">
+      <path d="M-40 170 L54 206" fill="none" stroke-width="1.5"/><text x="-146" y="150" stroke="none">Shortcuts leave</text><text x="-146" y="170" stroke="none">spaghetti code</text>
+      <path d="M332 112 L230 152" fill="none" stroke-width="1.5"/><text x="336" y="104" stroke="none">Bugs turn into</text><text x="336" y="124" stroke="none">outages</text>
+      <path d="M332 300 L262 318" fill="none" stroke-width="1.5"/><text x="336" y="292" stroke="none">The codebase:</text><text x="336" y="312" stroke="none">screens, logic,</text><text x="336" y="332" stroke="none">database</text></g>`;
+  }
+  return s + '</svg>';
+}
+
+/* ---------- charts ---------- */
+const plots = new Map();
+const ro = new ResizeObserver(es => es.forEach(e => { const f = plots.get(e.target); if (f) f(); }));
+function plot(box, fn) { if (!plots.has(box)) ro.observe(box); plots.set(box, fn); fn(); }
+function niceMax(v) { const raw = Math.max(10, v * 1.06) / 4, p = 10 ** Math.floor(Math.log10(raw)); const k = (p >= 10 ? [1, 2, 2.5, 5, 10] : [1, 2, 5, 10]).find(k => k * p >= raw); return 4 * k * p; }
+function frame(box, H) {
+  const svg = box.querySelector('svg'), W = box.clientWidth;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  return { svg, W, tip: box.querySelector('.tip') };
+}
+function axes(W, H, L, R, T, B, ymax, n, X, xl, step) {
+  let s = '';
+  for (let k = 0; k <= 4; k++) { const v = ymax * k / 4, y = T + (H - T - B) * (1 - k / 4); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  for (let i = 0; i < n; i++) if ((n - 1 - i) % step === 0) s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${xl(i)}</text>`;
+  return s + `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--axis)"/>`;
+}
+function hover(svg, tip, W, L, R, T, B, H, n, X, html) {
+  svg.insertAdjacentHTML('beforeend', `<line class="xh" y1="${T}" y2="${H - B}" stroke="var(--axis)" stroke-width="1.5" visibility="hidden"/><rect class="hit" x="${L}" y="${T}" width="${Math.max(0, W - L - R)}" height="${H - T - B}" fill="transparent"/>`);
+  const hit = svg.querySelector('.hit'), xh = svg.querySelector('.xh');
+  const mv = e => {
+    const r = svg.getBoundingClientRect();
+    let i = Math.round((e.clientX - r.left - L) / Math.max(1, W - L - R) * (n - 1));
+    i = Math.max(0, Math.min(n - 1, i));
+    const h = html(i); if (!h) { tip.hidden = true; xh.setAttribute('visibility', 'hidden'); return; }
+    xh.setAttribute('x1', X(i)); xh.setAttribute('x2', X(i)); xh.setAttribute('visibility', 'visible');
+    tip.innerHTML = h; tip.hidden = false;
+    const tx = X(i) + 14 + tip.offsetWidth > W ? X(i) - 14 - tip.offsetWidth : X(i) + 14;
+    tip.style.left = Math.max(0, tx) + 'px'; tip.style.top = T + 'px';
+  };
+  hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+  hit.addEventListener('pointerleave', () => { tip.hidden = true; xh.setAttribute('visibility', 'hidden'); });
+}
+function lines(box, cfg) {
+  const H = Math.round(Math.max(200, Math.min(290, box.clientWidth * 0.5)));
+  const { svg, W, tip } = frame(box, H); if (!W) return;
+  const L = 40, R = cfg.labels ? 112 : 14, T = 12, B = 30, n = cfg.n;
+  const X = i => L + (W - L - R) * i / (n - 1);
+  const ymax = niceMax(Math.max(...cfg.series.flatMap(s => s.v.filter(v => v != null))));
+  const Y = v => T + (H - T - B) * (1 - v / ymax);
+  let s = axes(W, H, L, R, T, B, ymax, n, X, cfg.xl, W < 520 ? 2 : 1);
+  const ends = [];
+  cfg.series.forEach(se => {
+    const pts = se.v.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
+    if (!pts.length) return;
+    s += `<polyline fill="none" stroke="${se.c}" stroke-width="${se.w || 2}" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.map(q => q.toFixed(1)).join(',')).join(' ')}"/>`;
+    const lp = pts[pts.length - 1];
+    s += `<circle cx="${lp[0]}" cy="${lp[1]}" r="4.5" fill="${se.c}" stroke="var(--panel)" stroke-width="2"/>`;
+    ends.push({ y: lp[1], x: lp[0], name: se.name, c: se.c });
+  });
+  if (cfg.labels) {
+    ends.sort((a, b) => a.y - b.y);
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 17) ends[k].y = ends[k - 1].y + 17;
+    ends.forEach(e => { s += `<line x1="${W - R + 8}" x2="${W - R + 20}" y1="${e.y}" y2="${e.y}" stroke="${e.c}" stroke-width="3" stroke-linecap="round"/><text class="el" x="${W - R + 25}" y="${e.y + 4}">${e.name}</text>`; });
+  }
+  svg.innerHTML = s;
+  hover(svg, tip, W, L, R, T, B, H, n, X, i => {
+    const rows = cfg.series.filter(se => se.v[i] != null).map(se => `<span><i style="background:${se.c}"></i>${se.name}: <b>${fmt(se.v[i])}</b></span>`);
+    return rows.length ? `<b>${cfg.xn(i)}</b>${rows.join('')}` : '';
+  });
+}
+function bars(box, vals, targets) {
+  const H = Math.round(Math.max(190, Math.min(260, box.clientWidth * 0.45)));
+  const { svg, W, tip } = frame(box, H); if (!W) return;
+  const L = 40, R = 14, T = 12, B = 30, n = 12, slot = (W - L - R) / n;
+  const X = i => L + slot * (i + 0.5);
+  const ymax = niceMax(Math.max(30, ...vals.filter(v => v != null), ...targets));
+  const Y = v => T + (H - T - B) * (1 - v / ymax);
+  let s = axes(W, H, L, R, T, B, ymax, n, X, i => i + 1, W < 420 ? 2 : 1);
+  vals.forEach((v, i) => {
+    const bw = Math.min(30, slot * 0.62), x = X(i) - bw / 2;
+    if (v != null && v > 0) {
+      const y = Y(v), h = H - B - y, r = Math.min(4, h, bw / 2);
+      s += `<path d="M${x} ${H - B}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + bw - r}Q${x + bw} ${y} ${x + bw} ${y + r}V${H - B}Z" fill="var(--you)"/>`;
+    }
+    const ty = Y(targets[i]);
+    s += `<line x1="${X(i) - slot * 0.42}" x2="${X(i) + slot * 0.42}" y1="${ty}" y2="${ty}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity="${v == null ? .25 : .9}"/>`;
+  });
+  svg.innerHTML = s;
+  hover(svg, tip, W, L, R, T, B, H, n, i => L + slot * (i + 0.5) - (i === 0 ? 0 : 0), i => vals[i] == null ? `<b>Sprint ${i + 1}</b><span>Target: <b>${targets[i]}</b></span>` : `<b>Sprint ${i + 1}</b><span><i style="background:var(--you)"></i>Shipped: <b>${fmt(vals[i])}</b></span><span>Target: <b>${targets[i]}</b></span>`);
+}
+
+/* ---------- game state ---------- */
+let st, plan = [], ui = { feat: 80, mode: 0, ot: false }, last = null, view = 'intro';
+const snap = () => ({ plan, ui, view });
+function save() { try { localStorage.setItem('snpl-v1', JSON.stringify(snap())); } catch (e) {} }
+function loadLocal() { try { return JSON.parse(localStorage.getItem('snpl-v1') || 'null'); } catch (e) { return null; } }
+function replay(p) { st = S.newGame(); plan = []; last = null; for (const d of p || []) { if (st.done) break; last = S.step(st, d); plan.push(d); } }
+const dec = () => ({ feat: ui.feat / 100, mode: ui.mode, ot: ui.ot });
+const level = (v, words) => v >= 60 ? ['#0aac23', words[0]] : v >= 30 ? ['#fbb315', words[1]] : ['#dc3c3d', words[2]];
+
+function go(v) {
+  view = v;
+  $('game').hidden = v !== 'game'; $('debrief').hidden = v !== 'debrief';
+  $('resume').hidden = !(plan.length && !st.done);
+  if (v === 'game') renderGame();
+  if (v === 'debrief') renderDebrief();
+  save();
+}
+
+function renderStatus() {
+  $('sSprint').textContent = `${Math.min(st.s + 1, 12)} of 12`;
+  $('sUsers').textContent = fmt(st.users) + 'k';
+  $('sInc').textContent = st.incidents;
+  $('sDevs').textContent = st.devs;
+  const [ct, wt] = level(st.trust, ['Calm', 'Uneasy', 'Angry']), [cm, wm] = level(st.morale, ['Good', 'Tired', 'Burned out']);
+  $('sTrust').textContent = `${wt} · ${fmt(st.trust)}%`; $('mTrust').style.width = st.trust + '%'; $('mTrust').style.background = ct;
+  $('sMorale').textContent = `${wm} · ${fmt(st.morale)}%`; $('mMorale').style.width = st.morale + '%'; $('mMorale').style.background = cm;
+}
+function renderCode() {
+  $('tiffin').innerHTML = tiffinSVG(Math.round(st.debt / 9), last ? last.inc : 0, 'g', false);
+  $('debtN').textContent = fmt(st.debt);
+  $('intP').textContent = Math.round((st.debt + C.floor) / (st.debt + C.floor + C.K) * 100) + '%';
+}
+function renderTime(rec, label) {
+  const ft = rec.FP / C.modes[rec.d.mode].speed;
+  const seg = [
+    ['Lost to messy code', rec.interest, 'repeating-linear-gradient(135deg,#8d959e 0 7px,#a9b0b8 7px 14px)', INK],
+    ['Firefighting outages', rec.fire, '#dc3c3d', '#fff'],
+    ['Onboarding Arjun', rec.onboard, '#f2a600', INK],
+    ['New features', ft, 'var(--you)', '#fff'],
+    ['Clean-up', rec.RP, 'var(--calm)', INK],
+  ].filter(x => x[1] > 0.05);
+  const tot = seg.reduce((a, x) => a + x[1], 0) || 1;
+  $('tSub').textContent = label;
+  $('tbar').innerHTML = seg.map(([n, v, bg, fg]) => `<div style="flex:${v.toFixed(2)} 1 0;background:${bg};color:${fg}" title="${n}: ${fmt(v)} points">${v / tot > 0.1 ? Math.round(v / tot * 100) + '%' : ''}</div>`).join('');
+  $('tkey').innerHTML = seg.map(([n, v, bg]) => `<li><i style="background:${bg}"></i>${n}<b>${fmt(v)} ${Math.round(v) === 1 ? 'pt' : 'pts'}</b></li>`).join('');
+}
+function renderPlan() {
+  const ev = EV[st.s], sto = STORY[st.s];
+  $('eKick').textContent = `Sprint ${st.s + 1} of 12 · from Meera, CEO`;
+  $('eTitle').textContent = sto.h;
+  $('eText').textContent = sto.p.replace('{demo}', fmt(st.demoFP));
+  $('eAsk').textContent = sto.a;
+  $('featL').textContent = ui.feat + '%'; $('cleanL').textContent = (100 - ui.feat) + '%';
+  $('feat').value = ui.feat; $('ot').checked = ui.ot;
+  document.querySelectorAll('#modes label').forEach((l, i) => { l.classList.toggle('on', i === ui.mode); l.querySelector('input').checked = i === ui.mode; });
+  const pv = S.preview(st, dec());
+  const risk = pv.lambda < 0.25 ? 'low' : pv.lambda < 0.7 ? 'medium' : 'high';
+  const dd = pv.debt - st.debt;
+  let t = `Forecast: about ${fmt(pv.FP)} feature points and ${fmt(pv.RP)} clean-up points. Debt ${dd >= 0 ? 'rises' : 'falls'} by ${fmt(Math.abs(dd))}, to ${fmt(pv.debt)}. Outage risk: ${risk}.`;
+  t += pv.FP >= ev.t - 0.5 ? ` Meets Meera's target of ${ev.t}.` : ` ${fmt(ev.t - pv.FP)} short of Meera's target of ${ev.t}.`;
+  if (ev.demo) t += ` The demo needs ${S.DEMO_NEED} across this sprint and next.`;
+  if (ev.demoEnd) t += ` Demo total: about ${fmt(st.demoFP + pv.FP)} of ${S.DEMO_NEED}.`;
+  if (ev.rival) t += pv.FP >= ev.rival ? ' Enough to match ThaliGo.' : ` Not enough to match ThaliGo (${ev.rival}).`;
+  $('fc').textContent = t;
+  renderTime(pv, `Sprint ${st.s + 1} plan: where the time would go`);
+  $('run').textContent = `Run sprint ${st.s + 1}`;
+}
+function renderCharts() {
+  const fp = Array.from({ length: 12 }, (_, i) => st.hist[i] ? st.hist[i].FP : null);
+  plot($('cF'), () => bars($('cF'), fp, EV.map(e => e.t)));
+  const debt = [C.debt0, ...Array.from({ length: 12 }, (_, i) => st.hist[i] ? st.hist[i].debt : null)];
+  plot($('cD'), () => lines($('cD'), { n: 13, series: [{ name: 'Debt', c: 'var(--chili)', v: debt }], xl: i => i ? i : 'Start', xn: i => i ? `End of sprint ${i}` : 'Start' }));
+  $('log').innerHTML = st.hist.map(h => `<li>Sprint ${h.s}: ${fmt(h.d.feat * 100)}% features, ${C.modes[h.d.mode].name.toLowerCase()}${h.d.ot ? ', overtime' : ''}. Shipped ${fmt(h.FP)}, debt ${fmt(h.debt)}, ${h.inc} outage${h.inc === 1 ? '' : 's'}.</li>`).join('') || '<li>No sprints yet.</li>';
+}
+function renderGame() {
+  renderStatus(); renderCode(); renderCharts();
+  if ($('report').hidden) renderPlan();
+}
+
+function showReport(rec, prevTrust) {
+  const items = [];
+  items.push(`Your team had ${pl(rec.cap, 'point')} of time. Messy code ate ${fmt(rec.interest)} of them (${Math.round(rec.interestFrac * 100)}%).`);
+  if (rec.inc) items.push(`${rec.inc} outage${rec.inc > 1 ? 's' : ''}: ${INC[(rec.s * 3) % INC.length]} Firefighting took ${pl(rec.fire, 'point')} and ${fmt(rec.lostToInc)}k users left.`);
+  if (rec.onboard) items.push(`Onboarding Arjun took ${pl(rec.onboard, 'point')}.`);
+  items.push(`You shipped ${pl(rec.FP, 'feature point')} and gained ${fmt(rec.gain)}k users.`);
+  items.push(`Clean-up removed ${pl(rec.repaid, 'point')} of debt; ${rec.d.mode ? 'shortcuts and code rot' : 'new code and rot'} added ${fmt(rec.newDebt)}. Debt is now ${fmt(rec.debt)}.`);
+  if (rec.wasted > 1.5 && rec.debt < 15) items.push(`${pl(rec.wasted, 'point')} of clean-up removed nothing: the mess that is left is rare and hard to find.`);
+  if (rec.d.ot) items.push('Overtime bought 20% more time, but the team is more tired.');
+  if (rec.demoHit === true) items.push(`Demo day: ${fmt(st.demoFP)} of ${S.DEMO_NEED} points shipped. The VC is funding a bridge round: two developers join next sprint.`);
+  if (rec.demoHit === false) items.push(`Demo day: only ${fmt(st.demoFP)} of ${S.DEMO_NEED} points shipped. No bridge round.`);
+  if (rec.rivalHit === true) items.push("You matched ThaliGo's launch and kept your users.");
+  if (rec.rivalHit === false) items.push("You couldn't match ThaliGo: 6% of users switched.");
+  if (EV[rec.s - 1].hire) items.push(`Arjun joined. The team is now ${st.devs + rec.quit} developers${rec.quit ? ' before this sprint\'s departure' : ''}.`);
+  if (rec.quit) items.push(`A burned-out developer resigned. The team is down to ${st.devs}.`);
+  let ceo;
+  if (st.fired) ceo = "Meera: “I'm sorry. We need a different engineering manager.”";
+  else if (rec.inc >= 2) ceo = 'Meera: “The app keeps going down. Customers are noticing.”';
+  else if (rec.demoHit === true) ceo = 'Meera: “They loved the demo. Brilliant work.”';
+  else if (rec.demoHit === false) ceo = 'Meera: “The demo fell flat. They’ll ‘get back to us’.”';
+  else if (rec.FP >= rec.target - 0.5) ceo = ['Meera: “That’s the pace we need.”', 'Meera: “Good sprint. Keep it coming.”', 'Meera: “Investors will like these numbers.”'][rec.s % 3];
+  else ceo = 'Meera: “We need more features than this. Investors are watching.”';
+  $('rKick').textContent = `Sprint ${rec.s} report`;
+  $('rTitle').textContent = `${pl(rec.FP, 'feature point')} shipped${rec.inc ? `, ${rec.inc} outage${rec.inc > 1 ? 's' : ''}` : ''}`;
+  $('rList').innerHTML = items.map(x => `<li>${x}</li>`).join('');
+  $('rCeo').textContent = ceo + (st.trust < prevTrust - 0.5 ? ` CEO confidence fell to ${fmt(st.trust)}%.` : '');
+  $('next').textContent = st.done ? (st.fired ? 'See what happened' : 'Go to the Series A pitch') : `Plan sprint ${st.s + 1}`;
+  renderTime(rec, `Sprint ${rec.s}: where the time went`);
+  $('plan').hidden = true; $('report').hidden = false; $('rTitle').focus();
+}
+
+/* ---------- debrief ---------- */
+function habit() {
+  const n = plan.length, avgF = plan.reduce((a, d) => a + d.feat, 0) / n, avgM = plan.reduce((a, d) => a + d.mode, 0) / n;
+  const borrowed = plan.filter(d => d.mode > 0 || d.ot).length;
+  const repaid = plan.some((d, i) => d.feat <= 0.6 && plan.slice(0, i).some(p => p.mode > 0 || p.ot));
+  if (st.fired && avgM >= 1) return ['The Sprinter', 'You borrowed fast and never stopped. In Martin Fowler’s terms that is reckless, deliberate debt: the interest buried the team before the pitch.'];
+  if (st.fired) return ['The Firefighter', 'Outages and missed targets wore down the CEO’s patience before the pitch.'];
+  if (avgF <= 0.55) return ['The Gold-Plater', 'You kept the code spotless, but much of that clean-up removed debt that was costing little, and growth stalled.'];
+  if (avgM >= 1.2 || st.debt >= 90) return ['The Sprinter', 'Shortcuts became a habit. The early speed was real, and so was the compounding interest that followed.'];
+  if (borrowed >= 2 && repaid && st.debt <= 60) return ['The Strategist', 'You borrowed on purpose when it mattered and paid it back: prudent, deliberate debt.'];
+  if (st.debt > 60) return ['The Borrower', 'Some borrowing made sense, but the loan was never repaid, so interest kept eating your sprints.'];
+  return ['The Steady Builder', 'You paid as you went, kept the interest low and let speed come from a clean codebase.'];
+}
+function renderDebrief() {
+  const val = S.valuation(st);
+  const steady = S.run(() => ({ feat: 0.8, mode: 0, ot: false }), true);
+  const short = S.run(() => ({ feat: 0.9, mode: 1, ot: false }), true);
+  const [hn, hd] = habit();
+  const total = st.hist.reduce((a, h) => a + h.FP, 0), cap = st.hist.reduce((a, h) => a + h.cap, 0);
+  const lost = Math.round(st.interestPaid / cap * 100);
+  $('dKick').textContent = st.fired ? `Sprint ${st.fired}` : 'Series A pitch';
+  $('dTitle').textContent = st.fired ? `Meera let you go after sprint ${st.fired}` : `DabbaDash is valued at ₹${fmt(val.v)} crore`;
+  $('dArch').innerHTML = `<b>${hn}.</b> ${hd}`;
+  const figs = [
+    [fmt(st.users) + 'k', 'users'],
+    [fmt(total), 'feature points shipped'],
+    [lost + '%', `of all team time lost to messy code (${fmt(st.interestPaid)} points)`, lost >= 30],
+    [st.incidents, `outage${st.incidents === 1 ? '' : 's'}`, st.incidents >= 4],
+    [fmt(st.debt), 'debt at the end', st.debt > 60],
+    [st.lostDevs, `developer${st.lostDevs === 1 ? '' : 's'} quit`, st.lostDevs > 0],
+  ];
+  $('dFigs').innerHTML = figs.map(([b, s, hot]) => `<div class="fig${hot ? ' hot' : ''}"><b>${b}</b><span>${s}</span></div>`).join('');
+  const ser = [['You', 'var(--you)', st, 3], ['Steady habit', 'var(--calm)', steady, 2], ['Shortcut habit', 'var(--alt)', short, 2]];
+  const lg = ser.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+  $('lg1').innerHTML = lg; $('lg2').innerHTML = lg;
+  const pad = (arr, len) => Array.from({ length: len }, (_, i) => arr[i] ?? null);
+  const cum = a => { let t = 0; return a.map(x => (t += x)); };
+  plot($('dF'), () => lines($('dF'), { n: 12, labels: true, series: ser.map(([n, c, g, w]) => ({ name: n, c, w, v: pad(cum(g.hist.map(h => h.FP)), 12) })), xl: i => i + 1, xn: i => `After sprint ${i + 1}` }));
+  plot($('dD'), () => lines($('dD'), { n: 13, labels: true, series: ser.map(([n, c, g, w]) => ({ name: n, c, w, v: [C.debt0, ...pad(g.hist.map(h => h.debt), 12)] })), xl: i => i ? i : 'Start', xn: i => i ? `End of sprint ${i}` : 'Start' }));
+  const base = st.users * 0.4, rows = [
+    [`${fmt(st.users)}k users × ₹4,000`, base, base, 'var(--you)'],
+    [`Reliability (${st.incidents} outages) × ${val.rel.toFixed(2)}`, base * val.rel, base, 'var(--you)'],
+    [`Code review (debt ${fmt(st.debt)}) × ${val.dd.toFixed(2)}`, base * val.rel * val.dd, base, 'var(--you)'],
+  ];
+  if (st.fired) rows.push(['You were let go: no pitch', 0, base, 'var(--chili)']);
+  $('dVal').innerHTML = rows.map(([l, v, m, c]) => `<div class="vrow"><span>${l}</span><div class="vbar"><i style="width:${(v / m * 100).toFixed(1)}%;background:${c}"></i></div><b>₹${fmt(v)} cr</b></div>`).join('');
+  const cmp = [['You', val.v, 'var(--you)'], ['Steady habit', S.valuation(steady).v, 'var(--calm)'], ['Shortcut habit', S.valuation(short).v, 'var(--alt)']];
+  const mx = Math.max(...cmp.map(c => c[1]), 1);
+  $('dCmp').innerHTML = cmp.map(([l, v, c]) => `<div class="vrow"><span>${l}</span><div class="vbar"><i style="width:${(v / mx * 100).toFixed(1)}%;background:${c}"></i></div><b>₹${fmt(v)} cr</b></div>`).join('') + '<p class="small" style="margin:6px 0 0">Steady habit: 80% features, by the book, every sprint. Shortcut habit: 90% features, cutting corners, every sprint.</p>';
+  $('copyT').value = `Ship Now, Pay Later | ${hn} | ${st.fired ? `Let go after sprint ${st.fired}` : `Valuation ₹${fmt(val.v)} cr`} | Users ${fmt(st.users)}k | Features ${fmt(total)} | Outages ${st.incidents} | Final debt ${fmt(st.debt)} | Time lost to messy code ${lost}%`;
+  $('copied').textContent = '';
+}
+
+/* ---------- events ---------- */
+$('heroArt').insertAdjacentHTML('afterbegin', tiffinSVG(8, 2, 'h', true));
+$('start').addEventListener('click', () => { replay([]); $('report').hidden = true; $('plan').hidden = false; go('game'); $('game').scrollIntoView(); $('eTitle').focus({ preventScroll: true }); });
+$('resume').addEventListener('click', () => { go('game'); $('game').scrollIntoView(); });
+$('feat').addEventListener('input', e => { ui.feat = +e.target.value; renderPlan(); });
+$('modes').addEventListener('change', e => { ui.mode = +e.target.value; renderPlan(); });
+$('ot').addEventListener('change', e => { ui.ot = e.target.checked; renderPlan(); });
+$('plan').addEventListener('submit', e => {
+  e.preventDefault(); if (st.done) return;
+  const prev = st.trust, d = dec();
+  last = S.step(st, d); plan.push(d); save();
+  renderStatus(); renderCode(); renderCharts(); showReport(last, prev);
+});
+$('next').addEventListener('click', () => {
+  $('report').hidden = true; $('plan').hidden = false;
+  if (st.done) { go('debrief'); $('debrief').scrollIntoView(); $('dTitle').focus({ preventScroll: true }); return; }
+  renderGame(); $('eTitle').focus();
+});
+$('again').addEventListener('click', () => { replay([]); ui = { feat: 80, mode: 0, ot: false }; go('game'); $('game').scrollIntoView(); });
+$('copy').addEventListener('click', async () => {
+  const t = $('copyT').value;
+  try { await navigator.clipboard.writeText(t); $('copied').textContent = 'Copied.'; }
+  catch (e) { $('copyT').select(); $('copied').textContent = 'Press Ctrl+C or ⌘C to copy the selected text.'; }
+});
+
+function start(data) {
+  const d = data && data.plan ? data : (loadLocal() || {});
+  if (d.ui) ui = { ...ui, ...d.ui };
+  replay(d.plan || []);
+  go(d.view === 'debrief' && st.done ? 'debrief' : d.view === 'game' && !st.done ? 'game' : 'intro');
+}
+start({});
+}
+</script>
+</body>
+</html>
